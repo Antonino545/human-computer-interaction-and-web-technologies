@@ -1,0 +1,326 @@
+openapi: 3.0.3
+info:
+  title: Express User Data Chat API
+  version: 1.0.0
+  description: API documentation for the Express User Data Chat application
+servers:
+  - url: "http://localhost:4000"
+paths:
+  /register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+                surname:
+                  type: string
+      responses:
+        '200':
+          description: User registered successfully
+        '400':
+          description: Username and password are required
+        '500':
+          description: Error occurred while registering the user
+  /getUserData:
+    post:
+      summary: Get user data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: User data retrieved successfully
+        '400':
+          description: Username and password are required
+        '500':
+          description: Error occurred while retrieving user data
+  /addFavoritePlayer:
+    post:
+      summary: Add a player to user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Player added to favorites successfully
+        '400':
+          description: Token and player are required
+        '500':
+          description: Error occurred while adding player
+  /removeFavoritePlayer:
+    post:
+      summary: Remove a player from user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Player removed from favorites successfully
+        '400':
+          description: Token and player are required
+        '500':
+          description: Error occurred while removing player from favorites
+  /addFavoriteTeam:
+    post:
+      summary: Add a team to user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Team added to favorites successfully
+        '400':
+          description: Token and team are required
+        '500':
+          description: Error occurred while adding team to favorites
+  /removeFavoriteTeam:
+    post:
+      summary: Remove a team from user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Team removed from favorites successfully
+        '400':
+          description: Token and team are required
+        '500':
+          description: Error occurred while removing team from favorites
+  /addFavoriteCompetition:
+    post:
+      summary: Add a competition to user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Competition added to favorites successfully
+        '400':
+          description: Token and competition are required
+        '500':
+          description: Error occurred while adding competition to favorites
+  /removeFavoriteCompetition:
+    post:
+      summary: Remove a competition from user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: Competition removed from favorites successfully
+        '400':
+          description: Token and competition are required
+        '500':
+          description: Error occurred while removing competition from favorites
+  /isUserFavoriteCompetition:
+    post:
+      summary: Check if a competition is in user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: User's favorite competition status retrieved successfully
+        '400':
+          description: Token and competition are required
+        '500':
+          description: Error occurred while retrieving user's favorite competition status
+  /isUserFavoritePlayer:
+    post:
+      summary: Check if a player is in user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: User's favorite player status retrieved successfully
+        '400':
+          description: Token and player are required
+        '500':
+          description: Error occurred while retrieving user's favorite player status
+  /isUserFavoriteTeam:
+    post:
+      summary: Check if a team is in user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                entityId:
+                  type: string
+      responses:
+        '200':
+          description: User's favorite team status retrieved successfully
+        '400':
+          description: Token and team are required
+        '500':
+          description: Error occurred while retrieving user's favorite team status
+  /getProfile:
+    post:
+      summary: Get user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+      responses:
+        '200':
+          description: User profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /teamofthemoment:
+    post:
+      summary: Get teams of the moment
+      responses:
+        '200':
+          description: Teams of the moment retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  teams:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                        count:
+                          type: integer
+                  message:
+                    type: string
+                    example: "Returning teams of the moment"
+        '500':
+          description: Error occurred while retrieving teams of the moment
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The user's name.
+        surname:
+          type: string
+          description: The user's surname.
+        username:
+          type: string
+          description: The user's username.
+        password:
+          type: string
+          description: The user's password.
+        favoritePlayers:
+          type: array
+          items:
+            type: string
+          description: The user's favorite players.
+        favoriteTeams:
+          type: array
+          items:
+            type: string
+          description: The user's favorite teams.
+        favoriteCompetitions:
+          type: array
+          items:
+            type: string
+          description: The user's favorite competitions.
+      required:
+        - name
+        - surname
+        - username
+        - password

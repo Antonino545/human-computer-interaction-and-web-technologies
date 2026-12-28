@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+build/
+.gradle/
+*.csv
+.idea/
+.DS_Store

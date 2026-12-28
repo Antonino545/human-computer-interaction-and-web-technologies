@@ -1,0 +1,417 @@
+:root {
+    --primary: #04724d;
+    --white: #ffffff;
+    --img-height: 200px;
+}
+
+body, html {
+    scroll-behavior: smooth;
+}
+
+.badge, a, .link {
+    color: var(--primary);
+}
+
+.nav-link:hover {
+    color: var(--white);
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+.nav-link {
+    color: var(--primary);
+    border-radius: 10px;
+    margin: 0 1px;
+    display: flex;
+    justify-content: center;
+
+}
+
+.logo-timeline {
+    height: 189px;
+
+}
+
+.logo-games {
+    height: 181px;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    color: #ffffff; /* Colore del testo quando è attivo */
+    background-color: var(--primary); /* Colore di sfondo quando è attivo */
+}
+
+.navbar.bg-light {
+    background-color: var(--primary);
+}
+
+.nav-item .text-secondary {
+    text-decoration: underline;
+
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-white {
+    color: var(--white) !important;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-active-border-color: var(--primary);
+    --bs-btn-focus-box-shadow: var(--primary);
+    --bs-btn-hover-bg: var(--white);
+    --bs-btn-hover-border-color: var(--primary);
+    --bs-btn-hover-color: var(--primary);
+    --bs-btn-active-bg: var(--white);
+    --bs-btn-active-color: var(--primary);
+    --bs-btn-focus-bg: var(--white);
+    --bs-btn-focus-color: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-disabled-bg: var(--primary);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--primary) !important;
+    --bs-btn-bg: var(--white) !important;
+    --bs-btn-active-border-color: var(--primary) !important;
+    --bs-btn-focus-box-shadow: var(--primary) !important;
+    --bs-btn-hover-bg: var(--primary) !important;
+    --bs-btn-hover-border-color: var(--primary) !important;
+    --bs-btn-hover-color: var(--white) !important;
+    --bs-btn-active-bg: var(--primary) !important;
+    --bs-btn-active-color: var(--white) !important;
+    --bs-btn-focus-bg: var(--primary) !important;
+    --bs-btn-focus-color: var(--white) !important;
+    --bs-btn-border-color: var(--primary) !important;
+    --bs-btn-disabled-bg: var(--primary) !important;
+}
+
+.active-link {
+    background: var(--primary);
+    color: white;
+    text-decoration: underline;
+}
+
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    border: 2px solid;
+    border-radius: 5px;
+}
+
+.img-card {
+    height: var(--img-height);
+}
+
+.img-player {
+    height: 250px;
+}
+
+.link {
+    text-decoration: underline;
+    color: var(--primary);
+
+}
+
+thead tr th {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+}
+
+
+.accordion {
+    --bs-primary-bg-subtle: #ffffff !important;
+    --bs-accordion-border-color: var(--primary) !important;
+}
+
+
+.img-logo {
+    height: 40px;
+}
+
+.timeline-item {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+    min-height: 182px;
+}
+.summary-item {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--primary); /* Aggiunge un bordo di 1px di spessore nero */
+}
+
+
+.timeline-item-games {
+    background-color: var(--primary);
+    border-radius: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.timeline-item .text-primary {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.timeline-day {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 1vh;
+    color: var(--primary);
+    text-align: center;
+}
+
+.header-small {
+    background: #04724D;
+    height: 250px;
+}
+
+@media only screen and (max-width: 762px){
+    #loginButton {
+        width: 100%;
+        margin-top: 4px;
+    }
+}
+@media only screen and (max-width: 1000px) {
+    .hide-on-mobile {
+        display: none;
+    }
+
+
+    .view-on-mobile {
+        display: block;
+    }
+}
+
+
+.header-club {
+    background: #04724D;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.header {
+    background: #04724D;
+
+}
+
+@media only screen and (min-width: 1000px) {
+
+    .hide-on-mobile {
+        display: block;
+    }
+
+
+    .view-on-mobile {
+        display: none;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .hide-logo-on-mobile {
+        display: none;
+    }
+
+    .header {
+        background: #04724D;
+
+    }
+}
+
+.logo {
+    height: 250px;
+}
+
+.btn-inco-follow {
+    color: white;
+    border-color: white;
+    background-color: var(--primary);
+
+}
+.btn-inco-Followed {
+    color: var(--primary);
+    background-color: white;
+    border-color: white;
+}
+.btn-inco-Followed:hover{
+    color: white;
+    border-color: white;
+    background-color: var(--primary);
+}
+
+
+.btn-inco-follow:hover {
+    color: var(--primary);
+    background-color: white;
+    border-color: white;
+
+}
+
+.btn-icon {
+    color: var(--primary);
+    margin: 2px;
+}
+
+.btn-icon:hover {
+    color: white;!important;
+    border-color: var(--primary);
+
+
+}
+
+.btn-icon:focus {
+    color: white;
+    border-color: white;
+
+}
+
+.Player {
+    height: var(--img-height);
+}
+
+.card-player {
+    background-color: #fff;
+    border-radius: 10px;
+    border: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+
+.FootballClub-img {
+    height: 100px;
+}
+
+.dropdown-menu {
+    height: auto;
+    max-height: 300px;
+    overflow-x: hidden;
+}
+
+
+.header-games {
+    padding-top: 40px;
+}
+
+.card-player {
+    background-color: #fff;
+    border-radius: 10px;
+    border: white;
+    padding: 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+}
+
+.card-player:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.yellow-card {
+    color: orange;
+}
+
+.card-red {
+    color: red;
+}
+
+.player-game {
+    height: 90px;
+}
+
+
+.login {
+    background-color: #fff;
+    border-radius: 10px;
+    border: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.bg-primary {
+    background-color: var(--primary) !important;
+   backdrop-filter: blur(5px);
+}
+
+.chat-message-left {
+    margin-right: auto;
+}
+
+.chat-message-right {
+    flex-direction: row-reverse;
+    margin-left: auto
+}
+
+.chat-message-center {
+    color: red;
+}
+
+.list-player-image {
+    height: 50px;
+    border-radius: 30%; /* Rende l'immagine circolare */
+    object-fit: cover; /* Mantiene il contenuto dell'immagine centrato e copre l'area disponibile */
+}
+
+.card-list-player {
+    min-height: 200px; /* Regola secondo necessità */
+}
+
+#spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-history {
+    max-height: 70vh; /* Set a fixed height */
+    overflow-y: auto;  /* Allow vertical scrolling */
+}
+p {
+    margin-bottom: 5px; /* Imposta il margine inferiore a 5px */
+}
+.card {
+    border: 1px solid #ddd; /* Bordo standard */
+    transition: border 0.3s; /* Animazione di transizione per il cambio di bordo */
+}
+
+.card-selectable:hover {
+    border: 2px solid #000; /* Bordo più spesso e di colore nero quando ci si passa sopra */
+}
+
+.imgSmall{
+    width: 20px;
+    height: auto;
+    margin-right: 20px;
+ }
+#followCompetitions,
+#followClubs,
+#followPlayers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: 0.1 solid var(--primary);
+    border-radius: 30px;
+}
+/* Direzione della freccia per schermi piccoli */
+@media (max-width: 767px) {
+    .bi-arrow-left-right  {
+        transform: rotate(90deg);
+    }
+}
+.goal{
+    margin-bottom: 3px;
+    height: 30px;
+
+}

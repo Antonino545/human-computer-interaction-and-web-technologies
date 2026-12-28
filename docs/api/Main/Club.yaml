@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: Club Server API Documentation
+  description: APIs to manage club-related operations
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /club/{clubId}:
+    post:
+      summary: Get club data
+      parameters:
+        - in: path
+          name: clubId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Club data retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/all:
+    post:
+      summary: Get all clubs
+      responses:
+        '200':
+          description: List of all clubs retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/international:
+    post:
+      summary: Get international clubs
+      responses:
+        '200':
+          description: List of international clubs retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/searchinternational/{searchInput}:
+    post:
+      summary: Search international clubs
+      parameters:
+        - in: path
+          name: searchInput
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/search/{searchInput}:
+    post:
+      summary: Search clubs
+      parameters:
+        - in: path
+          name: searchInput
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/getStatisticsFromClubId/{clubId}:
+    post:
+      summary: Get club statistics
+      parameters:
+        - in: path
+          name: clubId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Club statistics retrieved successfully
+        '500':
+          description: Internal Server Error

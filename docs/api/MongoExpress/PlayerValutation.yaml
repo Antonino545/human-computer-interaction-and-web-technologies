@@ -1,0 +1,83 @@
+openapi: 3.0.0
+info:
+  title: Player Valuation API
+  description: API for managing player valuations.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3005
+paths:
+  /getPlayerValuation:
+    post:
+      summary: Get all player valuations
+      responses:
+        '200':
+          description: List of all player valuations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerValuation'
+        '500':
+          description: Error retrieving player valuations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+      tags:
+        - Player Valuation
+
+  /playerValuation/search/{playerId}:
+    post:
+      summary: Get player valuation by player ID
+      parameters:
+        - in: path
+          name: playerId
+          required: true
+          schema:
+            type: string
+          description: The ID of the player to retrieve valuations for
+      responses:
+        '200':
+          description: Player valuation details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerValuation'
+        '500':
+          description: Error retrieving player valuation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+      tags:
+        - Player Valuation
+components:
+  schemas:
+    PlayerValuation:
+      type: object
+      properties:
+        player_id:
+          type: number
+        last_season:
+          type: number
+        date:
+          type: string
+          format: date
+        dateweek:
+          type: string
+          format: date
+        market_value_in_eur:
+          type: number
+        n:
+          type: number
+        current_club_id:
+          type: number
+        player_club_domestic_competition_id:
+          type: string

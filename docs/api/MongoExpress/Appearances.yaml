@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: Express Appearances Mongo API
+  version: 1.0.0
+  description: API documentation for the Express Appearances Mongo application
+servers:
+  - url: "http://localhost:3002"
+paths:
+  /GetAppearancesBygameidAndPlayerid:
+    post:
+      summary: Retrieve appearance's of a player in a game by game ID and player ID
+      description: Retrieve appearances by game ID and player ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - game_id
+                - player_id
+              properties:
+                game_id:
+                  type: string
+                  description: The game's ID.
+                player_id:
+                  type: string
+                  description: The player's ID.
+      responses:
+        200:
+          description: A list of appearances.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appearance'
+        500:
+          description: An error occurred.
+  /GetAppearancesBygame:
+    post:
+      summary: Retrieve a List of appearance's of a player in a game by game ID
+      description: Retrieve List of appearances by game ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - game_id
+              properties:
+                game_id:
+                  type: string
+                  description: The game's ID.
+      responses:
+        200:
+          description: A list of appearances.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appearance'
+        500:
+          description: An error occurred.
+components:
+  schemas:
+    Appearance:
+      type: object
+      properties:
+        _id:
+          type: string
+          format: uuid
+          description: The unique identifier of the appearance.
+        game_id:
+          type: integer
+          description: The game's ID.
+        player_id:
+          type: integer
+          description: The player's ID.
+        player_club_id:
+          type: integer
+          description: The player's club ID.
+        player_current_club_id:
+          type: integer
+          description: The player's current club ID.
+        date:
+          type: string
+          format: date-time
+          description: The date of the appearance.
+        player_name:
+          type: string
+          description: The player's name.
+        competition_id:
+          type: string
+          description: The competition's ID.
+        yellow_cards:
+          type: integer
+          description: The number of yellow cards the player received.
+        red_cards:
+          type: integer
+          description: The number of red cards the player received.
+        goals:
+          type: integer
+          description: The number of goals the player scored.
+        assists:
+          type: integer
+          description: The number of assists the player made.
+        minutes_played:
+          type: integer
+          description: The number of minutes the player played.
+      required:
+        - _id
+        - game_id
+        - player_id
+        - player_club_id
+        - player_current_club_id
+        - date
+        - player_name
+        - competition_id
+        - yellow_cards
+        - red_cards
+        - goals
+        - assists
+        - minutes_played

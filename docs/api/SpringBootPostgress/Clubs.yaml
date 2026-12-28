@@ -1,0 +1,124 @@
+openapi: 3.0.3
+info:
+  title: Club API
+  version: 1.0.0
+paths:
+  /club/all:
+    post:
+      summary: Retrieve all clubs
+      responses:
+        '200':
+          description: A list of clubs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+  /club/{club_id}:
+    post:
+      summary: Retrieve a club by its ID
+      parameters:
+        - name: club_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A club
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+  /club/international:
+    post:
+      summary: Retrieve all international clubs
+      responses:
+        '200':
+          description: A list of international clubs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+  /club/sortedByName:
+    post:
+      summary: Retrieve all clubs sorted by name
+      responses:
+        '200':
+          description: A list of clubs sorted by name
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+  /club/search/{name}:
+    post:
+      summary: Retrieve clubs by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of clubs with the given name
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+  /club/searchinternational/{name}:
+    post:
+      summary: Retrieve international clubs by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of international clubs with the given name
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+components:
+  schemas:
+    Club:
+      type: object
+      properties:
+        clubId:
+          type: integer
+        name:
+          type: string
+        domesticCompetitionId:
+          type: string
+        squadSize:
+          type: integer
+        averageAge:
+          type: number
+        foreignersNumber:
+          type: integer
+        foreignersPercentage:
+          type: number
+        nationalTeamPlayers:
+          type: integer
+        stadiumName:
+          type: string
+        stadiumSeats:
+          type: integer
+        netTransferRecord:
+          type: number
+        lastSeason:
+          type: integer
+        url:
+          type: string

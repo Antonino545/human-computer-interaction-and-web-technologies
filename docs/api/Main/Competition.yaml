@@ -1,0 +1,191 @@
+openapi: 3.0.3
+info:
+  title: Competition API
+  version: 1.0.0
+  description: API documentation for managing competition data
+servers:
+  - url: "http://localhost:3000"
+paths:
+  /competition/{competitionId}:
+    post:
+      summary: Get competition data by ID
+      description: Retrieve competition data by competition ID.
+      parameters:
+        - in: path
+          name: competitionId
+          required: true
+          schema:
+            type: string
+          description: The competition ID.
+      responses:
+        200:
+          description: Competition data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    description: The competition data.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+  /competition/all:
+    post:
+      summary: Get all competitions data
+      description: Retrieve data for all competitions.
+      responses:
+        200:
+          description: List of all competitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  description: A competition object.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+  /competition/allAsc:
+    post:
+      summary: Get all competitions data in ascending order
+      description: Retrieve data for all competitions sorted in ascending order.
+      responses:
+        200:
+          description: List of all competitions in ascending order
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  description: A competition object.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+  /competition/search/{searchInput}:
+    post:
+      summary: Search competitions by input
+      description: Search for competitions by a given input.
+      parameters:
+        - in: path
+          name: searchInput
+          required: true
+          schema:
+            type: string
+          description: Search input for competitions.
+      responses:
+        200:
+          description: List of competitions matching the search input
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  description: A competition object.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+  /competition/getCompetitionYears/competitionId/{competitionId}:
+    post:
+      summary: Get competition years by competition ID
+      description: Retrieve competition years by competition ID.
+      parameters:
+        - in: path
+          name: competitionId
+          required: true
+          schema:
+            type: string
+          description: The competition ID.
+      responses:
+        200:
+          description: Competition years data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    description: The competition years data.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+  /competition/getClubWins/competition:
+    post:
+      summary: Get club wins by competition and season
+      description: Retrieve club wins by competition ID and season.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                competition_id:
+                  type: string
+                  description: The competition ID.
+                season:
+                  type: string
+                  description: The season.
+      responses:
+        200:
+          description: Club wins data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    description: The club wins data.
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message.
+
+  

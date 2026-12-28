@@ -1,0 +1,270 @@
+openapi: 3.0.0
+info:
+  title: Club Server API Documentation
+  description: APIs to manage club-related operations
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /club/{clubId}:
+    post:
+      summary: Get club data
+      parameters:
+        - in: path
+          name: clubId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Club data retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/all:
+    post:
+      summary: Get all clubs
+      responses:
+        '200':
+          description: List of all clubs retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/international:
+    post:
+      summary: Get international clubs
+      responses:
+        '200':
+          description: List of international clubs retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/searchinternational/{searchInput}:
+    post:
+      summary: Search international clubs
+      parameters:
+        - in: path
+          name: searchInput
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/search/{searchInput}:
+    post:
+      summary: Search clubs
+      parameters:
+        - in: path
+          name: searchInput
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /club/getStatisticsFromClubId/{clubId}:
+    post:
+      summary: Get club statistics
+      parameters:
+        - in: path
+          name: clubId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Club statistics retrieved successfully
+        '500':
+          description: Internal Server Error
+  /removeFavoritePlayer:
+    post:
+      summary: Remove a player from favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                playerId:
+                  type: integer
+      responses:
+        '200':
+          description: Player removed from favorites successfully
+        '500':
+          description: Internal Server Error
+
+  /removeFavoriteCompetition:
+    post:
+      summary: Remove a competition from favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                competitionId:
+                  type: integer
+      responses:
+        '200':
+          description: Competition removed from favorites successfully
+        '500':
+          description: Internal Server Error
+
+  /isUserFavoriteClub:
+    post:
+      summary: Check if a club is in user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clubId:
+                  type: integer
+      responses:
+        '200':
+          description: Club is in user's favorites
+        '404':
+          description: Club is not in user's favorites
+        '500':
+          description: Internal Server Error
+
+  /isUserFavoritePlayer:
+    post:
+      summary: Check if a player is in user's favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                playerId:
+                  type: integer
+      responses:
+        '200':
+          description: Player is in user's favorites
+        '404':
+          description: Player is not in user's favorites
+        '500':
+          description: Internal Server Error
+
+  /Clubofthemoment:
+    post:
+      summary: Get information about the club of the moment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clubId:
+                  type: integer
+      responses:
+        '200':
+          description: Club information retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Login:
+    post:
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: User logged in successfully
+        '401':
+          description: Unauthorized - Invalid credentials
+        '500':
+          description: Internal Server Error
+
+  /Register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: User registered successfully
+        '500':
+          description: Internal Server Error
+
+  /getProfile:
+    post:
+      summary: Get user profile information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+      responses:
+        '200':
+          description: User profile retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /listRoom:
+    post:
+      summary: Get list of chat rooms
+      responses:
+        '200':
+          description: List of chat rooms retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /getMessagesByRoom:
+    post:
+      summary: Get messages by chat room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                room:
+                  type: integer
+      responses:
+        '200':
+          description: Messages retrieved successfully
+        '500':
+          description: Internal Server Error
+

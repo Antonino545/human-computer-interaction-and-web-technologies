@@ -1,0 +1,134 @@
+openapi: 3.0.0
+info:
+  title: Club Game API
+  description: API for retrieving club game data
+  version: 1.0.0
+servers:
+  - url: http://localhost:3002
+paths:
+  /ClubGame/game_id/{game_id}:
+    post:
+      summary: Get club game by game ID
+      parameters:
+        - in: path
+          name: game_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the game to retrieve
+      responses:
+        '200':
+          description: Game details
+          content:
+            application/json:
+                schema:
+                    $ref: '#/components/schemas/ClubGame'
+
+        '500':
+          description: Error retrieving the game
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+      tags:
+        - Club Game
+
+  /ClubGame/club_id/{club_id}:
+    post:
+      summary: Get game by club ID
+      parameters:
+        - in: path
+          name: club_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the club to retrieve
+      responses:
+        '200':
+          description: List of games for the club ID
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClubGame'
+        '500':
+          description: Error retrieving game for the club ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+      tags:
+        - Club Game
+
+  /ClubGame/getStatisticsFromClubId/{club_id}:
+    post:
+      summary: Get club statistics by club ID
+      parameters:
+        - in: path
+          name: club_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the club to retrieve statistics for
+      responses:
+        '200':
+          description: Club statistics successfully retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  wins:
+                    type: integer
+                  losses:
+                    type: integer
+                  draws:
+                    type: integer
+        '500':
+          description: Error retrieving club statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+      tags:
+        - Club Game
+components:
+  schemas:
+    ClubGame:
+      type: object
+      properties:
+        _id:
+          type: string
+        game_id:
+          type: integer
+        club_id:
+          type: integer
+        own_goals:
+          type: integer
+        own_position:
+          type: integer
+        own_manager_name:
+          type: string
+        opponent_id:
+          type: integer
+        opponent_goals:
+          type: integer
+        opponent_position:
+          type: integer
+        opponent_manager_name:
+          type: string
+        hosting:
+          type: boolean
+        is_win:
+          type: boolean

@@ -1,0 +1,219 @@
+openapi: 3.0.0
+info:
+  title: Games API
+  version: 1.0.0
+  description: API for managing games data
+servers:
+  - url: http://localhost:3001
+paths:
+  /getGame/game_id/{game_id}:
+    post:
+      summary: Get game by game ID
+      parameters:
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the game to retrieve
+      responses:
+        '200':
+          description: Game retrieved successfully
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Game'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /getGetGame/:
+    post:
+      summary: Get games by club ID and season
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                club_id:
+                  type: string
+                season:
+                  type: number
+      responses:
+        '200':
+          description: Games retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getGameByClub/club_id/{club_id}:
+    post:
+      summary: Get games by club ID
+      parameters:
+        - name: club_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the club to retrieve games for
+      responses:
+        '200':
+          description: Games retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getCompetitionYears/competitionId/{competitionId}:
+    post:
+      summary: Get competition years by competition ID
+      parameters:
+        - name: competitionId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the competition to retrieve years for
+      responses:
+        '200':
+          description: Competition years retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: number
+              example: [2019, 2020]
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getCompetitionSeason/:
+    post:
+      summary: Get teams in a competition season
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                competition_id:
+                  type: string
+                season:
+                  type: number
+      responses:
+        '200':
+          description: Teams retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                    type: string
+                example: ["team1", "team2"]
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+components:
+  schemas:
+    Game:
+      type: object
+      properties:
+        _id:
+          type: string
+        game_id:
+          type: number
+        competition_id:
+          type: string
+        season:
+          type: number
+        round:
+          type: string
+        date:
+          type: string
+          format: date-time
+        home_club_id:
+          type: number
+        away_club_id:
+          type: number
+        home_club_goals:
+          type: number
+        away_club_goals:
+          type: number
+        home_club_position:
+          type: number
+        away_club_position:
+          type: number
+        home_club_manager_name:
+          type: string
+        away_club_manager_name:
+          type: string
+        stadium:
+          type: string
+        attendance:
+          type: number
+        referee:
+          type: string
+        url:
+          type: string
+        home_club_name:
+          type: string
+        away_club_name:
+          type: string
+        aggregate:
+          type: string
+        competition_type:
+          type: string

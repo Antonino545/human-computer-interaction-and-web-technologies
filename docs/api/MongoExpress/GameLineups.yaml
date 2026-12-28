@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: Express Game Lineups Mongo API
+  description: API documentation for the Express Game Lineups Mongo application
+  version: 1.0.0
+servers:
+  - url: "http://localhost:3002"
+paths:
+  /getGameLineups/game_lineups_id/{game_lineups_id}:
+    post:
+      summary: Get game lineups by game lineups ID
+      parameters:
+        - in: path
+          name: game_lineups_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the game lineups
+      responses:
+        '200':
+          description: Game lineups retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GamesLineups'
+        '500':
+          description: Error occurred while retrieving game lineups
+
+  /getGameLineups/game_id/{game_id}:
+    post:
+      summary: Get game lineups by game ID
+      parameters:
+        - in: path
+          name: game_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the game
+      responses:
+        '200':
+          description: Game lineups retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GamesLineups'
+        '500':
+          description: Error occurred while retrieving game lineups
+
+  /getGameLineups/club_id/{club_id}:
+    post:
+      summary: Get game lineups by club ID
+      parameters:
+        - in: path
+          name: club_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the club
+      responses:
+        '200':
+          description: Game lineups retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GamesLineups'
+        '500':
+          description: Error occurred while retrieving game lineups
+
+components:
+  schemas:
+    GamesLineups:
+      type: object
+      properties:
+        _id:
+          type: string
+          format: uuid
+          description: The unique identifier of the game lineup.
+        game_lineups_id:
+          type: integer
+          description: The ID for the game lineup.
+        game_id:
+          type: integer
+          description: The ID of the game associated with this lineup.
+        club_id:
+          type: integer
+          description: The ID of the club associated with this lineup.
+        type:
+          type: string
+          description: The type of lineup.
+        number:
+          type: integer
+          description: The player's jersey number.
+        player_id:
+          type: integer
+          description: The ID of the player.
+        player_name:
+          type: string
+          description: The player's name.
+        team_captain:
+          type: boolean
+          description: Indicating whether the player is the team captain or not.
+        position:
+          type: string
+          description: The position where the player plays in the lineup.
+      required:
+        - _id
+        - game_lineups_id
+        - game_id
+        - club_id
+        - type
+        - number
+        - player_id
+        - player_name
+        - team_captain
+        - position

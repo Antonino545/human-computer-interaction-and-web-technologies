@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>FootBall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="stylesheets/index.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="javascripts/Lib/Auth.js"></script>
+    <script type="module" src="javascripts/Profile.js"></script>
+</head>
+<body >
+<nav class="navbar navbar-expand-md navbar-shrink navbar-light shadow p-3 mb-5 bg-white  fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img class="img-logo" src="assets/Logo.png" alt="Logo FootBall">
+        </a>
+        <button class="navbar-toggler" id="navbarToggle" aria-label="Navbar Bottone" title="Navbar Bottone" type="button" data-bs-toggle="collapse" data-bs-target="#navcol-1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav mx-auto justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link " href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="Competitions">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Players">Players</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Clubs">Clubs</a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link " href="Chat">Chat</a>
+                </li>
+            </ul>
+            <a class="btn btn-secondary shadow" role="button" id="loginButton" href="Login">Login</a>
+            <a class="btn btn-iconn  " style="color: #04724d; display: none" role="button"  id="profileButton"  href="Profile"> <i class="bi bi-person-circle"></i></a>
+        </div>
+    </div>
+</nav>
+<section >
+    <div class=" container-fluid header-small"  >
+
+        <div class=" row mt-5 p-5 ">
+            <div class="col-md-8 col-auto">
+                    <h1 class="fs-1 fw-bold text-white " id="NomeUtente">Welcome in your Profile:  </h1>
+                <h3 class="  text-white " id="email">Your Email: </h3>
+                </div>
+            </div>
+        </div>
+
+</section>
+
+<section >
+        <div class="col-auto">
+
+            <div class="container mt-5 mb-5  " >
+                <h1 class="fs-1 fw-bold text-center">Clubs followed: </h1>
+                <div class="row  mx-auto flex-nowrap overflow-auto" id="followClubs">
+
+
+                </div>
+            </div>
+       </div>
+
+<div class="col-auto">
+    <div class="container mt-5 mb-5" >
+        <h1 class="fs-1 fw-bold text-center">Competition followed: </h1>
+        <div class="row mx-auto flex-nowrap overflow-auto" id="followCompetitions">
+
+
+        </div>
+    </div>
+</div>
+        <div class="col-auto">
+            <div class="container mt-5 mb-5" >
+                <h1 class="fs-1 fw-bold text-center">Players followed: </h1>
+                <div class="row mx-auto flex-nowrap overflow-auto " id="followPlayers">
+
+
+
+                </div>
+            </div>
+        </div>
+
+</section>
+<footer class="py-3 my-4 container">
+
+    <hr>
+    <p class="text-center text-body-secondary">&copy; 2024 FootBall</p>
+</footer>
+</body>
+</html>

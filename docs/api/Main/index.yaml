@@ -1,0 +1,375 @@
+openapi: 3.0.0
+info:
+  title: Main server Documentation
+  version: 1.0.0
+  description: Main server documentation
+
+paths:
+  /:
+    get:
+      summary: Get homepage
+      responses:
+        '200':
+          description: Homepage retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Competitions:
+    get:
+      summary: Get Competitions page
+      responses:
+        '200':
+          description: Competitions page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Clubs:
+    get:
+      summary: Get Clubs page
+      responses:
+        '200':
+          description: Clubs page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Players:
+    get:
+      summary: Get Players page
+      responses:
+        '200':
+          description: Players page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Game:
+    get:
+      summary: Get Game page
+      responses:
+        '200':
+          description: Game page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Player:
+    get:
+      summary: Get Player page
+      responses:
+        '200':
+          description: Player page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Competition:
+    get:
+      summary: Get Competition page
+      responses:
+        '200':
+          description: Competition page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Club:
+    get:
+      summary: Get Club page
+      responses:
+        '200':
+          description: Club page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Chat:
+    get:
+      summary: Get Chat page
+      responses:
+        '200':
+          description: Chat page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Login:
+    get:
+      summary: Get Login page
+      responses:
+        '200':
+          description: Login page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /SignIn:
+    get:
+      summary: Get Sign In page
+      responses:
+        '200':
+          description: Sign In page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Profile:
+    get:
+      summary: Get Profile page
+      responses:
+        '200':
+          description: Profile page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Error:
+    get:
+      summary: Get Error page
+      responses:
+        '200':
+          description: Error page retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /javascripts/Lib/FollowManager:
+    get:
+      summary: Get Follow Manager script
+      responses:
+        '200':
+          description: Follow Manager script retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /javascripts/Lib/api:
+    get:
+      summary: Get API script
+      responses:
+        '200':
+          description: API script retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /javascripts/Lib/auth:
+    get:
+      summary: Get Auth script
+      responses:
+        '200':
+          description: Auth script retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /javascripts/Lib/ListManager:
+    get:
+      summary: Get List Manager script
+      responses:
+        '200':
+          description: List Manager script retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /javascripts/Lib/Modals:
+    get:
+      summary: Get Modals script
+      responses:
+        '200':
+          description: Modals script retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /addFavoriteClub:
+    post:
+      summary: Add a favorite club
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite club added successfully
+        '500':
+          description: Internal Server Error
+
+  /addFavoritePlayer:
+    post:
+      summary: Add a favorite player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite player added successfully
+        '500':
+          description: Internal Server Error
+
+  /addFavoriteCompetition:
+    post:
+      summary: Add a favorite competition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite competition added successfully
+        '500':
+          description: Internal Server Error
+
+  /removeFavoriteClub:
+    post:
+      summary: Remove a favorite club
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite club removed successfully
+        '500':
+          description: Internal Server Error
+
+  /removeFavoritePlayer:
+    post:
+      summary: Remove a favorite player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite player removed successfully
+        '500':
+          description: Internal Server Error
+
+  /removeFavoriteCompetition:
+    post:
+      summary: Remove a favorite competition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite competition removed successfully
+        '500':
+          description: Internal Server Error
+
+  /isUserFavoriteCompetition:
+    post:
+      summary: Check if a competition is a user's favorite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite competition check successful
+        '500':
+          description: Internal Server Error
+
+  /isUserFavoriteClub:
+    post:
+      summary: Check if a club is a user's favorite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite club check successful
+        '500':
+          description: Internal Server Error
+
+  /isUserFavoritePlayer:
+    post:
+      summary: Check if a player is a user's favorite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Favorite player check successful
+        '500':
+          description: Internal Server Error
+
+  /Clubofthemoment:
+    post:
+      summary: Get the club of the moment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Club of the moment retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /Register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: User registered successfully
+        '500':
+          description: Internal Server Error
+
+  /getProfile:
+    post:
+      summary: Get user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: User profile retrieved successfully
+        '500':
+          description: Internal Server Error
+
+  /listRoom:
+    post:
+      summary: List available rooms
+      responses:
+        '200':
+          description: Rooms listed successfully
+        '500':
+          description: Internal Server Error
+
+  /getMessagesByRoom:
+    post:
+      summary: Get messages by room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                room:
+                  type: string
+      responses:
+        '200':
+          description: Messages retrieved successfully
+        '500':
+          description: Internal Server Error

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>FootBall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="stylesheets/index.css">
+    <script type="module" src="javascripts/index.js"></script>
+    <script type="module" src="javascripts/Lib/Auth.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body >
+<nav class="navbar navbar-expand-md navbar-shrink navbar-light shadow p-3 mb-5 bg-white  fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img class="img-logo" src="assets/Logo.png" alt="Logo FootBall">
+        </a>
+        <button class="navbar-toggler" id="navbarToggle" aria-label="Navbar Bottone" title="Navbar Bottone"
+                type="button" data-bs-toggle="collapse" data-bs-target="#navcol-1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav mx-auto justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link active-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="Competitions">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Players">Players</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Clubs">Clubs</a>
+                </li>
+               
+
+                <li class="nav-item">
+                    <a class="nav-link " href="Chat">Chat</a>
+                </li>
+
+            </ul>
+
+            <a class="btn btn-secondary shadow" role="button" id="loginButton" href="Login">Login</a>
+            <a class="btn btn-icon  " style="color: #04724d; display: none" role="button"  id="profileButton"  href="Profile"> <i class="bi bi-person-circle"></i></a>
+
+        </div>
+    </div>
+</nav>
+<section >
+    <div class=" container-fluid header"  >
+        <div class=" row mt-5 p-5 ">
+            <div class="col-md-8 col-auto">
+                <h1 class="fs-1 fw-bold text-white ">Welcome to FootBall</h1>
+                <p class="text-white">Your point of reference for football: <br> real-time updates, latest news, detailed results,<br> exclusive highlights and much more.<br> Always stay one step ahead in the world of football with our platform.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section >
+    <div class="container mt-5 mb-5" >
+        <h1 class="fs-1 fw-bold text-center  ">Main Competitions</h1>
+        <div class="row flex-nowrap overflow-auto" >
+            <div class="col">
+                <div class="card shadow-sm  ">
+                    <div class="card-body center-content">
+                        <img class="img-card" src="assets/Competitions/Serie%20A.jpg" alt=" Serie A">
+                        <br>
+                        <a class="btn btn-primary shadow " href="competition?competitionid=IT1" >SerieA</a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card shadow-sm  ">
+                    <div class="card-body center-content">
+                        <img class="img-card" src="assets/Competitions/Coppa_Italia.png" alt="Coppa Italia">
+                        <br>
+                        <a class="btn btn-primary shadow " href="competition?competitionid=SCI" >Coppa Italia</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm  ">
+                    <div class="card-body center-content">
+                        <img class="img-card" src="assets/Competitions/Champions_League.svg" alt="Champions League">
+                        <br>
+                        <a class="btn btn-primary shadow " href="competition?competitionid=CL" >Champions League</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm  ">
+                    <div class="card-body center-content">
+                        <img class="img-card" src="assets/Competitions/Europa_League.svg" alt="Europa League">
+                        <br>
+                        <a class="btn btn-primary shadow " href="competition?competitionid=EL">Europa League</a>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+        <a class="btn mt-1 btn-primary shadow  center-content" href="Competitions"> Other competitions</a>
+
+    </div>
+
+</section>
+<section>
+
+    <h1 class="fs-1 fw-bold text-center  ">Clubs of the moment</h1>
+    <p class="text-center"> Let's deepen our knowledge of the 4 most followed Clubs in Italy <br> by examining their details and statistics </p>
+
+    <div class="container bg-primary-gradient py-5 pt-0">
+        <div class="py-5 p-lg-5">
+            <div class="row row-cols-1 row-cols-md-2 mx-auto" id="Clubsofthemoment" style="max-width: 900px;">
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="py-3 my-4 container">
+
+<hr>
+    <p class="text-center text-body-secondary">&copy; 2023 FootBall</p>
+</footer>
+</body>
+</html>

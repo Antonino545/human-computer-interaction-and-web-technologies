@@ -1,0 +1,185 @@
+openapi: 3.0.0
+info:
+  title: Game Event API
+  version: 1.0.0
+  description: API for managing game events
+servers:
+  - url: http://localhost:3001
+paths:
+  /getGameEvent/game_event_id/{game_event_id}:
+    post:
+      summary: Get game event by event ID
+      parameters:
+        - name: game_event_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the game event to retrieve
+      responses:
+        '200':
+          description: Game event retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameEvent'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getGameEvent/:
+    post:
+      summary: Get game events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                club_id:
+                  type: string
+                game_id:
+                  type: string
+                player_id:
+                  type: string
+      responses:
+        '200':
+          description: Game events retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GameEvent'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getGameEvent/game_id/{game_id}:
+    post:
+      summary: Get game events by game ID
+      parameters:
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the game to retrieve events for
+      responses:
+        '200':
+          description: Game events retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GameEvent'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getGameEvent/club_id/{club_id}:
+    post:
+      summary: Get game events by club ID
+      parameters:
+        - name: club_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the club to retrieve events for
+      responses:
+        '200':
+          description: Game events retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GameEvent'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+  /getGameEvent/player_id/{player_id}:
+    post:
+      summary: Get game events by player ID
+      parameters:
+        - name: player_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the player to retrieve events for
+      responses:
+        '200':
+          description: Game events retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GameEvent'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+components:
+  schemas:
+    GameEvent:
+      type: object
+      properties:
+        _id:
+          type: string
+        game_event_id:
+          type: number
+        date:
+          type: string
+          format: date-time
+        game_id:
+          type: number
+        minute:
+          type: number
+        type:
+          type: string
+        club_id:
+          type: number
+        player_id:
+          type: number
+        description:
+          type: string
+        player_in_id:
+          type: number
+        player_assist_id:
+          type: number

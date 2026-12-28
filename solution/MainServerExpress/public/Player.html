@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>FootBall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="stylesheets/index.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="javascripts/Lib/Auth.js"></script>
+    <script  type="module"  src="javascripts/player.js"></script>
+
+</head>
+<body >
+<nav class="navbar navbar-expand-md navbar-shrink navbar-light shadow p-3 mb-5 bg-white  fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img class="img-logo" src="assets/Logo.png" alt="Logo FootBall">
+        </a>
+        <button class="navbar-toggler" id="navbarToggle" aria-label="Navbar Bottone" title="Navbar Bottone" type="button" data-bs-toggle="collapse" data-bs-target="#navcol-1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav mx-auto justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link " href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="Competitions">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active-link" href="Players">Players</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Clubs">Clubs</a>
+                </li>
+               
+
+                <li class="nav-item">
+                    <a class="nav-link " href="Chat">Chat</a>
+                </li>
+            </ul>
+            <a class="btn btn-secondary shadow" role="button" id="loginButton" href="Login">Login</a>
+            <a class="btn btn-iconn  " style="color: var(--primary); display: none" role="button"  id="profileButton"  href="Profile"> <i class="bi bi-person-circle"></i></a>
+        </div>
+    </div>
+</nav>
+
+<section >
+        <div class="container-fluid p-4 header " >
+            <!-- Row di Bootstrap -->
+            <div class="row mt-5">
+                <!-- Colonna Bootstrap con flexbox -->
+                <div class="col-auto d-flex align-items-center mt-2">
+                    <!-- Parte sinistra (breadcrumb con link) -->
+                    <div class="text-white mb-0">
+                        <a href="/" class="text-white">Home</a> ->
+                        <a href="/Players" class="text-white">Players</a> ->
+                    </div>
+                    <!-- Spazio tra elementi -->
+                    <div id="NamePlayer" class="ml-2 text-white"></div> <!-- margin-left per separare -->
+                </div>
+            </div>
+
+            <div class="row  ">
+                <div class="col-auto center-content">
+                    <div class=" card card-player">
+                    <div class="card-body ">
+                        <img class="card-player" id="playerImage" >
+                    </div>
+                    </div>
+                    <div id="FollowContainer" class="d-inline-flex align-items-centerclass btn btn-inco-follow mt-2">
+                        <a  id="FollowButton" >Follow<i class="bi bi-heart-fill ms-2"></i></a>
+                    </div>
+
+                </div>
+
+
+                <div class=" col center-content">
+                    <h1 class="fs-1 fw-bold text-white" id="playerName"></h1>
+                   <img  class="FootballClub-img"  id="clubImage" >
+                    <h4  class="text-white" id="clubName"></h4>
+                </div>
+            </div>
+        </div></div>
+
+</section>
+<section class="container mt-4">
+        <h1 class="center-content-noheight">Player Information:</h1>
+    <br>
+<div id="playerInformation" class="row row-cols-2 row-cols-md-3 mx-auto">
+
+</div>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="center-content">
+            <h5>Player Valutation:</h5>
+            <canvas id="myChart" style=";max-height: 500px"></canvas>
+       <br>
+        <br>
+        <p>The line chart represents the trend of a player's valuations over time. The labels on the x-axis represent the dates on which the valuations were made, while the corresponding market values are plotted on the y-axis.</p>
+    </div>
+</section>
+
+<footer class="py-3 my-4 container">
+
+    <hr>
+    <p class="text-center text-body-secondary">&copy; 2024 FootBall</p>
+</footer>
+</body>
+</html>

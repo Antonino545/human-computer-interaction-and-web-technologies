@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: Game API
+  version: 1.0.0
+  description: API documentation for managing game data
+servers:
+  - url: "http://localhost:8080"
+paths:
+  /game_id/{gameId}:
+    post:
+      summary: Get game data by ID
+      description: Retrieves game data by game ID.
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+          description: The ID of the game.
+      responses:
+        '200':
+          description: Game data
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /getGameLineups/{gameid}:
+    post:
+      summary: Get game lineups by ID
+      description: Retrieves game lineups by game ID.
+      parameters:
+        - in: path
+          name: gameid
+          required: true
+          schema:
+            type: string
+          description: The ID of the game.
+      responses:
+        '200':
+          description: Game lineups
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /getGameEvent/{gameid}:
+    post:
+      summary: Get game events by ID
+      description: Retrieves game events by game ID.
+      parameters:
+        - in: path
+          name: gameid
+          required: true
+          schema:
+            type: string
+          description: The ID of the game.
+      responses:
+        '200':
+          description: Game events
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /GetGame:
+    post:
+      summary: Get game data
+      description: Retrieves game data by club ID and season.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                club_id:
+                  type: string
+                  description: The ID of the club.
+                season:
+                  type: string
+                  description: The season.
+      responses:
+        '200':
+          description: Game data
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /getCompetitionSeason:
+    post:
+      summary: Get competition season
+      description: Retrieves competition season by competition ID and season.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                competition_id:
+                  type: string
+                  description: The ID of the competition.
+                season:
+                  type: string
+                  description: The season.
+      responses:
+        '200':
+          description: Competition season data
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /GetAppearancesBygame:
+    post:
+      summary: Get appearances by game
+      description: Retrieves appearances by game ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                game_id:
+                  type: string
+                  description: The ID of the game.
+      responses:
+        '200':
+          description: Appearances data
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /getGameData:
+    post:
+      summary: Get game data
+      description: Retrieves game data by players response, game event response, and appearances response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                playersResponse:
+                  type: object
+                  description: The response containing player data.
+                gameEventResponse:
+                  type: object
+                  description: The response containing game event data.
+                appearancesResponse:
+                  type: object
+                  description: The response containing appearances data.
+      responses:
+        '200':
+          description: Game data
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+

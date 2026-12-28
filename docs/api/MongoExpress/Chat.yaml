@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: Chat API
+  description: API for managing chat messages
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:4000'
+paths:
+  /archive:
+    post:
+      summary: Save a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Message'
+      responses:
+        '200':
+          description: Message archived successfully
+        '500':
+          description: Error occurred while archiving the message
+  /getMessagesByRoom:
+    post:
+      summary: Get messages by room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                room:
+                  type: string
+      responses:
+        '200':
+          description: Messages retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '500':
+          description: Error occurred while retrieving messages
+  /listRoom:
+    post:
+      summary: Get list of rooms
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  example: ["TORINO-500","TORINO-501","TORINO-502"]
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  example: "Internal server error"
+components:
+  schemas:
+    Message:
+      type: object
+      properties:
+        room:
+          type: string
+          description: The room where the message was sent.
+        message:
+          type: string
+          description: The message that was sent.
+        user:
+          type: string
+          description: The user that sent the message.
+        timestamp:
+          type: string
+          description: The timestamp when the message was sent.
+      required:
+        - room
+        - message
+        - user

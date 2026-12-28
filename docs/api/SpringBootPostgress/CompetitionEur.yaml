@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: CompetitionEur API
+  version: 1.0.0
+paths:
+  /CompetitionEur/all:
+    post:
+      summary: Retrieve all competitions
+      responses:
+        '200':
+          description: A list of competitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompetitionEur'
+  /CompetitionEur/allAsc:
+    post:
+      summary: Retrieve all competitions sorted by name
+      responses:
+        '200':
+          description: A list of competitions sorted by name
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompetitionEur'
+  /CompetitionEur/search/{name}:
+    post:
+      summary: Retrieve competitions by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of competitions with the given name
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompetitionEur'
+  /CompetitionEur/{Competitionid}:
+    post:
+      summary: Retrieve a competition by its ID
+      parameters:
+        - name: Competitionid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A competition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompetitionEur'
+components:
+  schemas:
+    CompetitionEur:
+      type: object
+      properties:
+        competitionId:
+          type: string
+        competitionName:
+          type: string
+        subType:
+          type: string
+        type:
+          type: string
+        countryId:
+          type: integer
+        countryName:
+          type: string
+        domesticLeagueCode:
+          type: string
+        url:
+          type: string
+

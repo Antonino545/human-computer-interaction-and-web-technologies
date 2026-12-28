@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>FootBall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="stylesheets/index.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="javascripts/Lib/Auth.js"></script>
+    <script src="javascripts/Competition.js" type="module"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-shrink navbar-light shadow p-3 mb-5 bg-white  fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img class="img-logo" src="assets/Logo.png" alt="Logo FootBall">
+        </a>
+        <button class="navbar-toggler" id="navbarToggle" aria-label="Navbar Bottone" title="Navbar Bottone" type="button" data-bs-toggle="collapse" data-bs-target="#navcol-1">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav mx-auto justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link " href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active-link" href="Competitions">Competitions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Players">Players</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Clubs">Clubs</a>
+                </li>
+               
+
+                <li class="nav-item">
+                    <a class="nav-link " href="Chat">Chat</a>
+                </li>
+            </ul>
+            <a class="btn btn-secondary shadow" role="button" id="loginButton" href="Login">Login</a>
+            <a class="btn btn-iconn  " style="color: #04724d; display: none" role="button"  id="profileButton"  href="Profile"> <i class="bi bi-person-circle"></i></a>
+        </div>
+    </div>
+</nav>
+
+<section >
+    <div class="container-fluid p-5 header " >
+        <!-- Row di Bootstrap -->
+        <div class="row mt-5">
+            <!-- Colonna Bootstrap con flexbox -->
+            <div class="col-auto d-flex align-items-center mt-2">
+                <!-- Parte sinistra (breadcrumb con link) -->
+                <div class="text-white mb-0">
+                    <a href="/" class="text-white">Home</a> ->
+                    <a href="/Competitions" class="text-white">Competitions</a> ->
+                </div>
+                <!-- Spazio tra elementi -->
+                <div id="NameCompetition" class="ml-2 text-white"></div> <!-- margin-left per separare -->
+            </div>
+        </div>
+
+        <div class="row  ">
+            <div class="col-auto center-content  ">
+                <div class="card shadow-sm">
+                    <div class="card-body   center-content">
+
+                        <img  style="height: 200px ;" id="competitionImage">
+
+                    </div>
+
+                </div>
+                <div id="FollowContainer" class="d-inline-flex  btn btn-inco-follow mt-2">
+                    <a  id="FollowButton" >Follow<i class="bi bi-heart-fill ms-2"></i></a>
+                </div></div>
+
+
+            <div class=" col center-content">
+                <h1 class="fs-1 fw-bold text-white " id="CompetitionName">Welcome in </h1>
+                <h5 class="text-white"  id="YearCompetitio"> </h5>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<section id="SerieACLass">
+    <div class="container-xl text-center"  >
+        <p class="h1 fw-bold mb-4 mt-5"  id="MatchName" >Match </p>
+        <div class="container" id="ButtonContainer">
+
+           </div>
+        <div class="mx-auto table-responsive" style="max-width: 900px;">
+            <table class="table  table-striped table-bordered" >
+                <thead >
+               <tr>
+                   <th>Logo</th>
+                    <th>Squad name </th>
+                    <th>Squad Size</th>
+                    <th>Averange Age</th>
+                    <th>Foreigners</th>
+                   <th>Wins</th>
+                   <th>Losses</th>
+                   <th>Draws</th>
+                </tr>
+                </thead>
+               <tbody id="InfoSquad">
+               </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<footer class="py-3 my-4 container">
+
+   <hr>
+    <p class="text-center text-body-secondary">&copy; 2023 FootBall</p>
+</footer>
+</body>
+</html>
